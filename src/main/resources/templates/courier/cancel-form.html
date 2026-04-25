@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Отмена заказа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+            min-height: 100px;
+            font-size: 14px;
+        }
+        .char-count {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-right: 10px;
+        }
+        .btn-back {
+            background: #6c757d;
+        }
+        button:hover {
+            opacity: 0.8;
+        }
+        .message-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>❌ Отмена заказа №<span th:text="${orderId}"></span></h2>
+
+    <div th:if="${error}" class="message-error" th:text="${error}"></div>
+
+    <form method="post" th:action="@{'/courier/cancel/' + ${orderId}}">
+        <label>Причина отмены (макс. 50 символов):</label>
+        <textarea name="reason" maxlength="50" required placeholder="Укажите причину отмены заказа..."></textarea>
+        <div class="char-count">Максимум 50 символов</div>
+        <div>
+            <button type="submit">Подтвердить отмену</button>
+            <a href="/courier/orders">
+                <button type="button" class="btn-back">Назад</button>
+            </a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

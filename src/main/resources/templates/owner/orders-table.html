@@ -1,0 +1,26 @@
+<div th:if="${not #lists.isEmpty(filteredOrders)}" xmlns:th="http://www.thymeleaf.org">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th><th>Торт</th><th>Клиент</th><th>Сумма</th><th>Статус</th>
+            <th>Комментарий клиента</th><th>Причина отмены</th><th>Дата заказа</th><th>Желаемая дата</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${filteredOrders}">
+            <td th:text="${order.id}">1</td>
+            <td th:text="${order.productName}">Торт</td>
+            <td th:text="${order.client.name}">Клиент</td>
+            <td th:text="'₽' + ${order.totalAmount}">1000</td>
+            <td th:classappend="${order.status == 'CANCELLED' ? 'status-CANCELLED' : ''}" th:text="${order.status}">NEW</td>
+            <td th:text="${order.comment}">Комментарий</td>
+            <td th:text="${order.cancelReason}">—</td>
+            <td th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">01.01.2024</td>
+            <td th:text="${order.desiredDate}">01.01.2024</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div th:if="${#lists.isEmpty(filteredOrders)}" class="no-data" xmlns:th="http://www.thymeleaf.org">
+    Нет заказов по выбранным критериям
+</div>

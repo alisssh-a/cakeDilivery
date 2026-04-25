@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог тортов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .cake-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .cake-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .cake-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .cake-desc {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .cake-details {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .cake-details p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .cake-price {
+            font-size: 28px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .order-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .order-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🍰 Доставка тортов</h1>
+    <a href="/logout" class="logout-btn">Выйти</a>
+</div>
+<div class="container">
+    <h2>Наши торты</h2>
+    <div class="catalog">
+        <div th:each="cake : ${cakes}" class="cake-card">
+            <div class="cake-name" th:text="${cake.name}">Название</div>
+            <div class="cake-desc" th:text="${cake.description}">Описание</div>
+            <div class="cake-details">
+                <p><strong>Вес:</strong> <span th:text="${cake.weight} + ' кг'">1.5 кг</span></p>
+                <p><strong>Состав:</strong> <span th:text="${cake.composition}">Мука, яйца, сахар</span></p>
+            </div>
+            <div class="cake-price" th:text="'₽' + ${cake.price}">Цена</div>
+            <form method="get" th:action="@{'/order/create/' + ${cake.id}}">
+                <button type="submit" class="order-btn">Заказать</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
